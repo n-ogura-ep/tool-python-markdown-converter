@@ -1,4 +1,5 @@
 import os
+from typing import Optional
 
 from markitdown import MarkItDown
 
@@ -43,13 +44,12 @@ def convert_to_md(file_path, output_dir=None):
 
 if __name__ == "__main__":
     file_path = input("変換するファイルのパスを入力してください: ")
-    output_dir = input(
+    output_dir_input = input(
         "Markdownファイルの出力先ディレクトリを入力してください (未指定の場合はEnter): "
     )
 
     # 出力先ディレクトリが指定されていない場合は、Noneを設定
-    if output_dir == "":
-        output_dir = None
+    output_dir: Optional[str] = output_dir_input or None
 
     # 出力先ディレクトリが存在しない場合は作成
     if output_dir is not None and not os.path.exists(output_dir):
