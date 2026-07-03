@@ -1,5 +1,6 @@
 # 概要
 
+- This repository is aimed for coverting from PDF or Microsoft files to Markdown files.
 
 # Dev Tip
 
