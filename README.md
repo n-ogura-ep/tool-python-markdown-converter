@@ -56,21 +56,35 @@ uv sync
 ### コードフォーマット
 
 本リポジトリでは [Ruff](https://docs.astral.sh/ruff/) をフォーマッタ／リンタとして使用します。
+Ruff は開発依存関係として `pyproject.toml` と `uv.lock` に記録されています。
 
 ```powershell
 uv run ruff format .
 uv run ruff check .
 ```
 
+### 依存パッケージの自動更新
+
+GitHub Dependabot が `main` ブランチを対象に、毎週月曜日の 09:00（JST）に更新を確認します。
+対象は `uv` で管理している Python 依存関係と、GitHub Actions のバージョンです。
+
+- minor / patch 更新をまとめて1件のPRにします。
+- major 更新は依存関係ごとの個別PRとして作成します。
+- PR は自動マージせず、Windows CI の成功を確認してからレビューします。
+- Python 依存関係は既存の `uv lock --upgrade` と同様に、主に `uv.lock` を更新します。
+
 ### 主なファイル構成
 
-| ファイル           | 内容                                          |
-| ------------------ | --------------------------------------------- |
-| `convert_to_md.py` | 変換処理本体（CLIエントリポイント）           |
-| `pyproject.toml`   | プロジェクト設定・依存パッケージ定義（uv管理）|
-| `.python-version`  | 使用するPythonバージョンの固定（uvが参照）    |
-| `AGENTS.md`        | 開発時のエージェント向けTips（Dev Tip）       |
-| `.agents/skills`   | エージェント用スキル定義                      |
+| ファイル                    | 内容                                          |
+| --------------------------- | --------------------------------------------- |
+| `convert_to_md.py`          | 変換処理本体（CLIエントリポイント）           |
+| `pyproject.toml`            | プロジェクト設定・依存パッケージ定義（uv管理）|
+| `uv.lock`                   | 依存パッケージのロックファイル                |
+| `.python-version`           | 使用するPythonバージョンの固定（uvが参照）    |
+| `.github/dependabot.yml`    | Dependabot の週次更新設定                     |
+| `.github/workflows/ci.yml`  | Windows 上での依存関係・Ruff検証              |
+| `AGENTS.md`                 | 開発時のエージェント向けTips（Dev Tip）       |
+| `.agents/skills`            | エージェント用スキル定義                      |
 
 ### 依存パッケージの追加・更新
 

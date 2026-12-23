@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 from markitdown import MarkItDown
 
@@ -38,7 +37,7 @@ def convert_to_md(file_path, output_dir=None):
 
         print(f"変換完了: {file_path} -> {output_file_path}")
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"エラー: {e}")
 
 
@@ -49,7 +48,7 @@ if __name__ == "__main__":
     )
 
     # 出力先ディレクトリが指定されていない場合は、Noneを設定
-    output_dir: Optional[str] = output_dir_input or None
+    output_dir: str | None = output_dir_input or None
 
     # 出力先ディレクトリが存在しない場合は作成
     if output_dir is not None and not os.path.exists(output_dir):
